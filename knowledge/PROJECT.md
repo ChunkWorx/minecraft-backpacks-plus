@@ -5,7 +5,14 @@ Repository `minecraft-backpacks-plus`; mod ID `backpacksplus`; namespace
 official Mojang mappings. Rusty authorized implementation after approving the persistent
 gear bar (D-0009). Release 0.1.0 shipped in pack 1.38.0 under D-0022; see the deployment record.
 
-## 0.8.0 — built and gated 2026-10-14 (a bag takes what the inventory takes, bar storage; D-0037)
+## 0.8.0 — released 2026-10-15 (UTC) in pack 1.87.0 (a bag takes what the inventory takes, bar storage; D-0037)
+
+Tag `v0.8.0` at `7cba369`, jar sha1 `b7a3effb` on GitHub and in `/data/mods` (checked from here after the
+restart). Deployed with Vanilla Wheels 1.17.2 (`bc4770d2`; the ring no longer declares itself unfit for
+container items) by the session that released it, on Rusty's word that both ship in one pack: 107 mods,
+two players online, the two-minute warning at 00:51:51 UTC, the restart at 00:53:51, Done 2.828 s,
+20.000 TPS, the Yggdrasil key fetched, the wiki rebuilt with this page (the server repo's
+`knowledge/releases/pack-1.87.0.md`). Not yet seen on the box: a keyring or an atlas going into a bag.
 
 Rusty, 2026-10-14: he could not put Vanilla Wheels' new keyring in his backpack, and it was not the
 first item; "the backpack should function just like your regular personal inventory as far as any
@@ -21,8 +28,7 @@ and a block picked up with its inventory in it. Every jar in pack 1.86.0 was sca
 item registers an item handler (NeoForge's own is the shulker boxes), so nothing in the pack slips
 through. One gametest (a book carrying maps in `CONTAINER` admitted, the same contents on a hopper
 refused; it failed on 0.7.1's rule). Gate: `clean build -PtestCurios -PtestMountMods=<Vanilla Wheels
-1.17.0 + Metals and Materials 1.0.3>` green, 46 JUnit, 84 GameTests. Not yet seen on the box: a
-keyring or an atlas going into a bag.
+1.17.0 + Metals and Materials 1.0.3>` green, 46 JUnit, 84 GameTests.
 
 ## 0.7.1 — released 2026-10-07 (UTC) in pack 1.74.0
 
