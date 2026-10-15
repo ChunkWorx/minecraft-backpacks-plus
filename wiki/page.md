@@ -30,8 +30,9 @@ any chest**, and pickups, arrows, payments and crafting all reach into it.
 
 - **Open it:** hold the bag and right-click, or press **B** while wearing one.
 - **Wear it** in the chest slot, or in Curios' **back** slot alongside a chestplate.
-- **What fits:** almost anything, including furnaces, hoppers and bundles. Not other backpacks,
-  chests, barrels or shulker boxes. A backpack can itself go in a chest.
+- **What fits:** anything your inventory takes, including furnaces, hoppers, bundles, your keyring
+  and your atlas. Not other backpacks, chests, barrels, shulker boxes or packed vehicles. A backpack
+  can itself go in a chest.
 - **With an elytra on,** the worn bag hides so the wings are clear. Everything still works.
 
 ## Swapping gear: G

@@ -13,7 +13,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.component.ItemContainerContents;
-import net.neoforged.neoforge.capabilities.Capabilities;
 
 /** Immutable item-component snapshots. Mutators replace complete contents, never expose stored mutable stacks. */
 public final class BagContents {
@@ -68,7 +67,15 @@ public final class BagContents {
     }
     /** effects: returns whether a stack obeys its actual item/component stack limit. */
     public static boolean validCount(ItemStack item) { return item.isEmpty() || item.getCount() > 0 && item.getCount() <= item.getMaxStackSize(); }
-    /** effects: rejects nested portable inventories even when empty; no item-ID substring guesses. */
+    /**
+     * effects: whether a bag takes this stack: whatever the inventory takes, bar portable storage
+     * (D-0003, D-0010, D-0037). Refused: a bag; what the game says fits in no container item
+     * (shulker boxes, and what a mod marks so); the {@code forbidden_containers} tag (chests,
+     * barrels, other mods' bags, a packed vehicle); a block picked up with its inventory in it. A
+     * bundle is taken when everything in it would be (D-0035). What an item holds in a component of
+     * its own -- an atlas's maps, a keyring's keys, a magazine's rounds -- is not storage, and no
+     * item-ID substring is guessed.
+     */
     public static boolean storable(ItemStack item) {
         if (item.isEmpty()) return true;
         if (!validCount(item) || item.getItem() instanceof BackpackItem || !item.canFitInsideContainerItems()
@@ -79,14 +86,14 @@ public final class BagContents {
         if (bundle != null) {
             for (ItemStack inner : bundle.items()) if (!storable(inner)) return false;
         }
+        if (!(item.getItem() instanceof BlockItem)) return true;
+        // A furnace, hopper or dispenser is a utility block (D-0010) until it is picked up with its
+        // inventory still in it: then it is a container, whatever it is called. Minecraft gives
+        // such blocks an empty CONTAINER by default; only contents make it storage.
         var contents = item.get(DataComponents.CONTAINER);
-        if (contents != null && (contents.getSlots() > 0 || !(item.getItem() instanceof BlockItem))) return false;
-        if (item.getCapability(Capabilities.ItemHandler.ITEM) != null) return false;
-        // Ordinary furnaces, hoppers and other utility blocks are allowed. A creative or
-        // modded drop that actually retains an inventory is still a nested container.
+        if (contents != null && contents.getSlots() > 0) return false;
         var blockData = item.get(DataComponents.BLOCK_ENTITY_DATA);
-        if (blockData != null && blockData.contains("Items")) return false;
-        return true;
+        return blockData == null || !blockData.contains("Items");
     }
     /** effects: classifies current tagged gear; explicit tags win, with vanilla tool defaults. */
     public static boolean longGear(ItemStack item) {

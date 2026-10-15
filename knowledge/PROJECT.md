@@ -5,6 +5,25 @@ Repository `minecraft-backpacks-plus`; mod ID `backpacksplus`; namespace
 official Mojang mappings. Rusty authorized implementation after approving the persistent
 gear bar (D-0009). Release 0.1.0 shipped in pack 1.38.0 under D-0022; see the deployment record.
 
+## 0.8.0 — built and gated 2026-10-14 (a bag takes what the inventory takes, bar storage; D-0037)
+
+Rusty, 2026-10-14: he could not put Vanilla Wheels' new keyring in his backpack, and it was not the
+first item; "the backpack should function just like your regular personal inventory as far as any
+items are concerned". Two causes. The ring declared itself unfit for container items (Vanilla Wheels'
+D-0041, so that bags, bundles and shulkers would refuse it), and that flag is what `storable` reads
+as "storage"; Vanilla Wheels 1.17.2 takes the override off, its never-lost machinery reaching into a
+bag already. And `storable` also refused every non-block item with a `CONTAINER` component, filled or
+empty, and every item with an item-handler capability: Magical Map's atlas, its maps in `CONTAINER`,
+was refused by that. D-0037 narrows the refusal to four named reasons: a bag, what the game says fits
+in no container item (shulker boxes; in the pack also Create's package, toolbox and minecart
+contraption), the `forbidden_containers` tag (chests, barrels, other mods' bags, a packed vehicle),
+and a block picked up with its inventory in it. Every jar in pack 1.86.0 was scanned: no third-party
+item registers an item handler (NeoForge's own is the shulker boxes), so nothing in the pack slips
+through. One gametest (a book carrying maps in `CONTAINER` admitted, the same contents on a hopper
+refused; it failed on 0.7.1's rule). Gate: `clean build -PtestCurios -PtestMountMods=<Vanilla Wheels
+1.17.0 + Metals and Materials 1.0.3>` green, 46 JUnit, 84 GameTests. Not yet seen on the box: a
+keyring or an atlas going into a bag.
+
 ## 0.7.1 — released 2026-10-07 (UTC) in pack 1.74.0
 
 Bobandy_'s bag on the box emptied and filled with 126 spider eyes during three minutes in creative

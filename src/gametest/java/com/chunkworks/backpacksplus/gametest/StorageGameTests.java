@@ -70,6 +70,27 @@ public final class StorageGameTests {
         h.assertTrue(!BagContents.storable(furnace), "retained legacy inventory cannot bypass admission");
         h.succeed();
     }
+    /** D-0037: what an item holds in a component of its own is not storage; only a block picked up
+     * with its inventory in it is. Partitions: a non-block item with items in CONTAINER (an atlas's
+     * maps), with an empty CONTAINER; the same CONTAINER on a block; through a cell and a bundle. */
+    @GameTest(template="empty") public void anItemHoldingItemsOfItsOwnIsNotStorageButABlockKeepingItsInventoryIs(GameTestHelper h) {
+        var maps = ItemContainerContents.fromItems(List.of(new ItemStack(Items.FILLED_MAP), new ItemStack(Items.FILLED_MAP), new ItemStack(Items.MAP, 3)));
+        var atlas = new ItemStack(Items.BOOK);
+        atlas.set(DataComponents.CONTAINER, maps);
+        h.assertTrue(BagContents.storable(atlas), "an item carrying items in a component of its own is admitted (0.7.1 refused it)");
+        h.assertTrue(BagContents.admits(BackpackTier.BASIC, 0, atlas), "into a storage cell");
+        var bare = new ItemStack(Items.BOOK);
+        bare.set(DataComponents.CONTAINER, ItemContainerContents.EMPTY);
+        h.assertTrue(BagContents.storable(bare), "and with nothing in it");
+        var bundle = new ItemStack(Items.BUNDLE);
+        bundle.set(DataComponents.BUNDLE_CONTENTS, new net.minecraft.world.item.component.BundleContents(List.of(atlas)));
+        h.assertTrue(BagContents.storable(bundle), "a bundle carrying it is admitted, as it is");
+        var hopper = new ItemStack(Items.HOPPER);
+        hopper.set(DataComponents.CONTAINER, maps);
+        h.assertTrue(!BagContents.storable(hopper), "the same contents in a block picked up with its inventory: a container, refused");
+        h.assertTrue(!BagContents.storable(new ItemStack(Items.SHULKER_BOX)), "what says it fits in no container item is refused, empty or not");
+        h.succeed();
+    }
     /** D-0035: a bundle rides in a bag, but never carries in what a bag may not hold, and never a bag. */
     @GameTest(template="empty") public void aBundleRidesInABagButCarriesNoStorageAndNoBagInto(GameTestHelper h) {
         var empty = new ItemStack(Items.BUNDLE);

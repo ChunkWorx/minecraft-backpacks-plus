@@ -3,7 +3,11 @@
 Rustic survival backpacks for Minecraft 1.21.1 / NeoForge 21.1.x, with tools and weapons
 mounted on the sides and small supplies carried on the outer face or hanging from straps.
 
-**Version 0.7.1.** In Creative, under a real ping, the bag's panel no longer loses or doubles stacks
+**Version 0.8.0.** A bag takes whatever your inventory takes, bar portable storage: the only refusals
+left are another bag, what the game says fits in no container item (shulker boxes), the pack's tag of
+chests, barrels, other mods' bags and packed vehicles, and a block picked up with its inventory still in
+it (D-0037). Vanilla Wheels' keyring (from its 1.17.2) and Magical Map's atlas, which 0.7.1 refused, go
+in. Since 0.7.1, in Creative, under a real ping, the bag's panel no longer loses or doubles stacks
 (D-0036). Since 0.7.0, a bundle, filled or not, rides in a bag; a bag still goes into no bundle
 (D-0035). Since 0.6.0, every mod that counts, takes or gives a player's items sees their bags, through
 the Carried protocol, which Backpacks+ provides and carries inside its jar: payments, crafting
@@ -76,10 +80,11 @@ without removing items. Honeycomb is a crafting material, not a waterproofing me
 Hold a bag and right-click, or press **B** with a bag equipped, to open its actual menu.
 The open key is configurable; legacy backpack mods may also bind B during migration.
 Click, split and shift-click normally;
-the opened bag stays locked in its source cell. Ordinary furnaces, smokers, hoppers and
-similar utility blocks fit, and so do bundles, filled or not, as long as nothing in one is
-what a bag refuses (D-0035). Backpacks, chests, barrels, shulkers and retained portable
-inventories are rejected. A backpack may itself be placed in a chest.
+the opened bag stays locked in its source cell. Anything your inventory takes fits: furnaces, hoppers
+and the other utility blocks, bundles, filled or not, as long as nothing in one is what a bag
+refuses (D-0035), and items that carry items of their own, such as a keyring or an atlas (D-0037).
+Refused: other backpacks, chests, barrels, shulker boxes, packed vehicles, and a block picked up with
+its inventory still in it. A backpack may itself be placed in a chest.
 
 Wear the bag in Curios’ **back** slot alongside a chestplate, or use the native chest slot.
 Curios is optional; if both slots contain Backpacks+ bags, the Curios bag takes priority.
