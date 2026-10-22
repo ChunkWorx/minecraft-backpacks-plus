@@ -104,6 +104,52 @@ public final class NetworkServer {
                         p.serverLevel().setBlock(at,Blocks.CRAFTING_TABLE.defaultBlockState(),3);
                         p.openMenu(p.serverLevel().getBlockState(at).getMenuProvider(p.serverLevel(),at));
                     }
+                    case "block" -> {
+                        // Any block's screen (D-0038): the block two east, a few stacks in it if it has room, opened for the player.
+                        p.closeContainer();
+                        BlockPos at=p.blockPosition().offset(2,0,0);
+                        var block=BuiltInRegistries.BLOCK.get(ResourceLocation.parse(command.get("id").getAsString()));
+                        p.serverLevel().setBlock(at,Blocks.AIR.defaultBlockState(),3);
+                        p.serverLevel().setBlock(at,block.defaultBlockState(),3);
+                        var be=p.serverLevel().getBlockEntity(at);
+                        if (be instanceof net.minecraft.world.Container box && box.getContainerSize() >= 3) { box.clearContent(); box.setItem(0,new ItemStack(Items.COAL,12)); box.setItem(box.getContainerSize()-1,new ItemStack(Items.IRON_INGOT,5)); }
+                        var provider=be instanceof net.minecraft.world.MenuProvider mp ? mp : p.serverLevel().getBlockState(at).getMenuProvider(p.serverLevel(),at);
+                        p.openMenu(provider);
+                    }
+                    case "trader" -> {
+                        // A farmer's trades opened for the player (D-0038).
+                        p.closeContainer();
+                        var villager=new net.minecraft.world.entity.npc.Villager(net.minecraft.world.entity.EntityType.VILLAGER,p.serverLevel());
+                        villager.setVillagerData(villager.getVillagerData().setProfession(net.minecraft.world.entity.npc.VillagerProfession.FARMER).setLevel(2));
+                        villager.moveTo(p.getX()+2,p.getY(),p.getZ());
+                        villager.setNoAi(true);
+                        p.serverLevel().addFreshEntity(villager);
+                        villager.getOffers();
+                        villager.setTradingPlayer(p);
+                        villager.openTradingScreen(p,villager.getDisplayName(),villager.getVillagerData().getLevel());
+                    }
+                    case "guard" -> {
+                        // Guard Villagers' guard inventory, when that mod is loaded (D-0038's centring mods): a guard summoned and its screen opened.
+                        p.closeContainer();
+                        var type=BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.parse("guardvillagers:guard"));
+                        var guard=type.create(p.serverLevel());
+                        guard.moveTo(p.getX()+2,p.getY(),p.getZ());
+                        if (guard instanceof net.minecraft.world.entity.Mob mob) mob.setNoAi(true);
+                        p.serverLevel().addFreshEntity(guard);
+                        try { guard.getClass().getMethod("openGui",net.minecraft.server.level.ServerPlayer.class).invoke(guard,p); }
+                        catch (ReflectiveOperationException e) { throw new IllegalStateException(e); }
+                    }
+                    case "horse" -> {
+                        // A tamed, saddled donkey with a chest, its inventory opened for the player (D-0038).
+                        p.closeContainer();
+                        var donkey=new net.minecraft.world.entity.animal.horse.Donkey(net.minecraft.world.entity.EntityType.DONKEY,p.serverLevel());
+                        donkey.moveTo(p.getX()+2,p.getY(),p.getZ());
+                        donkey.setNoAi(true);
+                        donkey.setTamed(true);
+                        donkey.setChest(true);
+                        p.serverLevel().addFreshEntity(donkey);
+                        donkey.openCustomInventoryScreen(p);
+                    }
                     case "holdBag" -> { var bag=p.getInventory().getItem(38); p.getInventory().setItem(38,ItemStack.EMPTY); p.getInventory().setItem(0,bag); }
                     case "wearBag" -> { var bag=p.getInventory().getItem(0); p.getInventory().setItem(0,ItemStack.EMPTY); p.getInventory().setItem(38,bag); }
                     case "quick" -> Slot.replace(p,new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(command.get("item").getAsString())),command.has("count") ? command.get("count").getAsInt() : 1));

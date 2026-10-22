@@ -3,7 +3,9 @@
 Rustic survival backpacks for Minecraft 1.21.1 / NeoForge 21.1.x, with tools and weapons
 mounted on the sides and small supplies carried on the outer face or hanging from straps.
 
-**Version 0.8.0.** A bag takes whatever your inventory takes, bar portable storage: the only refusals
+**Version 0.9.0.** The bag's panel stands beside every screen that shows your inventory: furnaces,
+hoppers, anvils, the enchanting table, villagers' trades, a horse's pack, other mods' screens (D-0038).
+Since 0.8.0, a bag takes whatever your inventory takes, bar portable storage: the only refusals
 left are another bag, what the game says fits in no container item (shulker boxes), the pack's tag of
 chests, barrels, other mods' bags and packed vehicles, and a block picked up with its inventory still in
 it (D-0037). Vanilla Wheels' keyring (from its 1.17.2) and Magical Map's atlas, which 0.7.1 refused, go
@@ -22,7 +24,7 @@ Mounted swords now sit straight and blade-down against the bag's side; headed to
 shields and small tools have their own orientations. The actual Refined Tools models
 and existing scale limits are preserved. See the [before/after comparison](devtools/orientation-preview/index.html).
 
-Mounted rifles, scoped rifles, shotguns and machine guns lie flat along the bag sides,
+Mounted rifles, scoped rifles, shotguns, machine guns and the rocket launcher lie flat along the bag sides,
 with barrels up and stocks down. This covers Ranged Weapons Mod and Another Gun Mod
 long guns, including its auto gun and flamethrower. See the
 [shader captures and verification](devtools/verification/firearm-mounts.md).
@@ -32,7 +34,8 @@ dedicated mounts. Their mount splits are one long/one small, two long/one small,
 of each. Contents travel with the bag item. Normal item stack limits apply.
 
 Long mounts take full-size weapons and tools: rifles (including scoped rifles), shotguns,
-machine guns, bows, swords, shields and long-handled tools. Small mounts take sidearms,
+machine guns, the rocket launcher (since 0.9.0; untagged, it had counted as small), bows, swords,
+shields and long-handled tools. Small mounts take sidearms,
 knives/daggers, magazines, compact hand tools and supplies. The Ranged Weapons Mod pistol
 and Another Gun Mod revolver remain small. Known untagged weapons from the installed
 mods have explicit compatibility entries; see the [sizing audit](devtools/verification/mount-sizing.md).
@@ -143,8 +146,19 @@ all and it is not shown. EMI, when installed, keeps its sidebars off the panel.
 bag worn and the same panel stands to the left of the chest screen, level with your inventory
 rows. Shift-click from the chest fills your inventory first and puts only what does not fit
 into the bag; shift-click from your inventory goes into the chest as always; shift-click from
-the bag goes into the chest. Other containers (furnaces, shulker boxes, modded screens) are
-unchanged.
+the bag goes into the chest.
+
+**And every other screen with your inventory on it** (D-0038): a furnace, hopper, dispenser,
+shulker box, brewing stand, anvil, enchanting table, smithing table, grindstone, stonecutter, loom,
+cartography table, beacon, crafter, a villager's trades, a horse's or donkey's pack, and other mods'
+screens. The same panel stands to the left, its bottom level with your inventory rows, the pair
+centred. Shift-click works as the screen's own rules say, with the bag as your inventory's overflow:
+what a screen sends to your inventory and the inventory cannot take goes into the bag's storage
+(a furnace's output with your inventory full), never a mount; a stack shift-clicked from the bag goes
+where that screen sends one from your inventory (coal to a furnace's fuel, ore to its input). With
+the recipe book open, or no room beside the screen, the panel is not shown. The cells are added on
+the server as any such menu opens and on the client when the server's contents say so, so the two
+always agree. A menu that breaks with them is named in `WornBagSlots.NEVER`.
 
 **And the creative inventory.** In creative, E opens the creative screen; on its inventory tab
 (the chest icon) the same panel stands to the left, the pair centered, and the bag's cells take

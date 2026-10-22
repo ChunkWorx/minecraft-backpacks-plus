@@ -2,6 +2,7 @@
 package com.chunkworks.backpacksplus.mixin;
 
 import com.chunkworks.backpacksplus.WornBag;
+import com.chunkworks.backpacksplus.WornBagMenu;
 import com.chunkworks.backpacksplus.WornBagSlots;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -11,7 +12,6 @@ import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -25,18 +25,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
  * where vanilla would have dropped a result at the player's feet. From the inventory a stack goes
  * to the grid as before; from the bag, to the inventory. */
 @Mixin(CraftingMenu.class)
-abstract class CraftingMenuMixin implements com.chunkworks.backpacksplus.WornBagMenu {
-    @Unique private WornBag backpacksplus$bag;
-    @Unique private int backpacksplus$first;
-    @Override public WornBag backpacksplus$bag() { return backpacksplus$bag; }
-    @Override public int backpacksplus$first() { return backpacksplus$bag == null ? -1 : backpacksplus$first; }
+abstract class CraftingMenuMixin {
 
     @Inject(method = "<init>(ILnet/minecraft/world/entity/player/Inventory;Lnet/minecraft/world/inventory/ContainerLevelAccess;)V", at = @At("TAIL"))
     private void backpacksplus$addBagSlots(int id, Inventory inventory, ContainerLevelAccess access, CallbackInfo ci) {
         if ((Object) this.getClass() != CraftingMenu.class) return;
         var bag = new WornBag(inventory.player);
-        backpacksplus$first = WornBagSlots.add((CraftingMenu) (Object) this, bag);
-        backpacksplus$bag = bag;
+        ((WornBagMenu) this).backpacksplus$carry(bag, WornBagSlots.add((CraftingMenu) (Object) this, bag), false);
     }
 
     @WrapOperation(method = "quickMoveStack", at = @At(value = "INVOKE",
@@ -44,7 +39,8 @@ abstract class CraftingMenuMixin implements com.chunkworks.backpacksplus.WornBag
     private boolean backpacksplus$overflowIntoBag(CraftingMenu menu, ItemStack stack, int start, int end, boolean reverse,
                                                   Operation<Boolean> original, @Local(argsOnly = true) int index) {
         boolean moved = original.call(menu, stack, start, end, reverse);
-        if (backpacksplus$bag != null && index < 10 && start == 10 && end == 46 && !stack.isEmpty())
+        var self = (WornBagMenu) this;
+        if (self.backpacksplus$bag() != null && !self.backpacksplus$anywhere() && index < 10 && start == 10 && end == 46 && !stack.isEmpty())
             moved |= WornBagSlots.moveInto(menu, stack);
         return moved;
     }

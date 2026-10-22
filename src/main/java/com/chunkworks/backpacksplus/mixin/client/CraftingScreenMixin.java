@@ -42,7 +42,8 @@ abstract class CraftingScreenMixin extends AbstractContainerScreen<CraftingMenu>
     private static final String BOOK_INIT = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;init(IILnet/minecraft/client/Minecraft;ZLnet/minecraft/world/inventory/RecipeBookMenu;)V";
     private static final String SCREEN_POSITION = "Lnet/minecraft/client/gui/screens/recipebook/RecipeBookComponent;updateScreenPosition(II)I";
 
-    @Unique private boolean backpacksplus$carries() { return ((WornBagMenu) menu).backpacksplus$first() >= 0; }
+    /** effects: whether the menu carries the cells of its own rule; another mod's subclass showing D-0038 cells is laid out by {@link AbstractContainerScreenMixin}. */
+    @Unique private boolean backpacksplus$carries() { var m = (WornBagMenu) menu; return m.backpacksplus$first() >= 0 && !m.backpacksplus$anywhere(); }
     @Unique private boolean backpacksplus$worn() { return backpacksplus$carries() && BagPanelArt.worn(); }
 
     /** effects: the placement for the screen as it is now; the book's open state from the

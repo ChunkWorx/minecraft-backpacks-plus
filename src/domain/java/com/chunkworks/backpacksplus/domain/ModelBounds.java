@@ -27,5 +27,7 @@ public record ModelBounds(double minX, double minY, double minZ, double maxX, do
         if (!Double.isFinite(length) || length<=0) throw new IllegalArgumentException("Invalid length");
         return length/Math.sqrt(width()*width()+height()*height()+depth()*depth());
     }
-    public boolean squareSprite() { return depth()<Math.max(width(),height())*0.15 && width()>height()*0.75; }
+    /** effects: whether the model is a flat item sprite: thin, and about as wide as it is tall either
+     * way (a long thin 3-D model, the rocket launcher's tube at 42 by 16 by 5.8, is not). */
+    public boolean squareSprite() { return depth()<Math.max(width(),height())*0.15 && width()>height()*0.75 && height()>width()*0.75; }
 }

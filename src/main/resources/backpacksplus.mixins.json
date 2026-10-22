@@ -10,7 +10,13 @@
     "client.ContainerScreenMixin",
     "client.AbstractContainerScreenMixin",
     "client.CreativeModeInventoryScreenMixin",
-    "client.CraftingScreenMixin"
+    "client.CraftingScreenMixin",
+    "client.ScreenMixin",
+    "client.CenteredScreensMixin",
+    "client.CenteredRenderMixin",
+    "client.CenteredClickMixin",
+    "client.CrafterScreenMixin",
+    "client.CenteredModScreensMixin"
   ],
   "injectors": {
     "defaultRequire": 1
@@ -21,6 +27,8 @@
     "InventoryMenuMixin",
     "ChestMenuMixin",
     "CraftingMenuMixin",
-    "ServerGamePacketListenerImplMixin"
+    "ServerGamePacketListenerImplMixin",
+    "AbstractContainerMenuMixin",
+    "ServerPlayerMixin"
   ]
 }

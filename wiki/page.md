@@ -16,7 +16,7 @@ any chest**, and pickups, arrows, payments and crafting all reach into it.
 - **Upgrading keeps everything:** contents, mounted gear and name. No need to empty it first.
 - **Colour:** add any dye in the bottom-centre cell when crafting. To recolour a bag, craft it with
   one dye anywhere in a grid (even the 2×2 in your inventory).
-- **Long mounts** take full-size weapons and tools: rifles, shotguns, machine guns, bows, swords,
+- **Long mounts** take full-size weapons and tools: rifles, shotguns, machine guns, the rocket launcher, bows, swords,
   shields, long-handled tools. **Small mounts** take pistols, knives, magazines, small tools and
   supplies.
 
@@ -46,7 +46,7 @@ starts on the first backpack slot, so for that one just tap G.
 - Opening a menu or changing your hotbar cancels the gesture.
 - The gear row sits beside the hotbar on your main hand's side.
 
-## The bag beside your inventory and chests
+## The bag beside your inventory, wherever it shows
 
 **E shows the bag too:** with a bag on, your inventory screen has the bag's mounts and storage in a
 panel to the left. Click and drag between them; shift-click from your inventory puts things in the
@@ -57,6 +57,11 @@ bag first.
 **So does a chest:** open a chest, barrel or ender chest with a bag on and the same panel stands
 beside it. Shift-clicking from the chest fills your inventory first, then the bag. In creative, the
 panel shows on the inventory tab too.
+
+**And everywhere else your inventory shows:** furnaces, anvils, the enchanting table, brewing
+stands, hoppers, villagers' trades, a horse's pack, other mods' screens. Your bag is just more
+inventory: what doesn't fit in your inventory goes into the bag, and shift-clicking from the bag
+works as it does from your inventory (coal goes to the furnace's fuel).
 
 ![The bag's panel beside a double chest](img/chest-panel.webp)
 

@@ -18,6 +18,10 @@
       "required": false
     },
     {
+      "id": "rangedweaponsmod:rocket_launcher",
+      "required": false
+    },
+    {
       "id": "anothergunmod:rifle",
       "required": false
     },

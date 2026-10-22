@@ -37,6 +37,16 @@ public final class BackpacksEmiPlugin implements EmiPlugin {
             var panel = ((BagPanelScreen) screen).backpacksplus$panel();
             if (panel != null) out.accept(new Bounds(panel[0], screen.getGuiTop(), panel[2], Math.max(panel[3], screen.getYSize())));
         });
+        // Every other screen showing the player's inventory (D-0038): the panel stands level with the
+        // inventory's bottom; the column covers the panel and the screen's height, whichever reaches further.
+        registry.addGenericExclusionArea((screen, out) -> {
+            if (!(screen instanceof net.minecraft.client.gui.screens.inventory.AbstractContainerScreen<?> container)
+                    || !(screen instanceof com.chunkworks.backpacksplus.client.AnywherePanel anywhere)) return;
+            var panel = anywhere.backpacksplus$anywherePanel();
+            if (panel == null) return;
+            int top = Math.min(panel[1], container.getGuiTop()), bottom = Math.max(panel[1] + panel[3], container.getGuiTop() + container.getYSize());
+            out.accept(new Bounds(panel[0], top, panel[2], bottom - top));
+        });
         // EMI counts and fills from the bag's cells too, at the inventory screen and the table.
         var inventory = new BagRecipeHandlers.Inventory();
         var crafting = new BagRecipeHandlers.Crafting();

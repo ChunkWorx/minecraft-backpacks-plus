@@ -51,3 +51,7 @@
 - [D-0035](D-0035.md): A bundle rides in a bag (Rusty); what it carries must be what a bag could hold, and a bag goes into no bundle. Supersedes D-0010 for bundles.
 
 - [D-0036](D-0036.md): The client's view of the bag's cells follows the menu's slot sync and is seeded from the bag only when a different bag is worn; a sync of the bag replaced it, and under a ping the creative screen sent that older view back as edits (Bobandy_'s emptied bag, 2026-10-06).
+
+- [D-0037](D-0037.md): A bag takes what the inventory takes; storage is named, never inferred from a component: the only refusals are a bag, what fits in no container item, the `forbidden_containers` tag and a block picked up with its inventory (Rusty's keyring and atlas).
+
+- [D-0038](D-0038.md): The worn bag's panel beside every screen that shows the player's whole inventory: the cells added in `initMenu` and, on the client, when the server's contents say so; the bag as the inventory's overflow at shift-click, a cell's stack going where the menu sends one from the inventory; the screen half a panel right after its own layout, the vanilla screens that centre by the width reading it wider outside their layout. Supersedes D-0030's rejection of every container screen.

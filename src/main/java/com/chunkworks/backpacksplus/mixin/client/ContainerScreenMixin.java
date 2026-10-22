@@ -29,7 +29,8 @@ abstract class ContainerScreenMixin extends AbstractContainerScreen<ChestMenu> i
     @Unique private boolean backpacksplus$wornAtLayout;
     @Unique private int backpacksplus$heightAtLayout;
 
-    @Unique private boolean backpacksplus$carries() { return ((WornBagMenu) menu).backpacksplus$first() >= 0; }
+    /** effects: whether the menu carries the cells of its own rule; another mod's subclass showing D-0038 cells is laid out by {@link AbstractContainerScreenMixin}. */
+    @Unique private boolean backpacksplus$carries() { var m = (WornBagMenu) menu; return m.backpacksplus$first() >= 0 && !m.backpacksplus$anywhere(); }
 
     /** After vanilla's layout: the screen moves half a panel right when the panel is shown, and
      * the cells follow the panel. */

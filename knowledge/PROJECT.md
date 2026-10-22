@@ -5,6 +5,28 @@ Repository `minecraft-backpacks-plus`; mod ID `backpacksplus`; namespace
 official Mojang mappings. Rusty authorized implementation after approving the persistent
 gear bar (D-0009). Release 0.1.0 shipped in pack 1.38.0 under D-0022; see the deployment record.
 
+## 0.9.0 — built 2026-10-21, not released (the panel beside every screen with the inventory; D-0038)
+
+Rusty, 2026-10-21: the bag should appear "whenever your normal inventory is displayed, for any reason".
+Every menu showing the player's whole inventory gets the forty cells (server: `initMenu`; client: when the
+server's contents are forty more than its slots), shift-click treats the bag as the inventory's overflow
+and a cell's stack as one from the inventory, and every container screen not already carrying its own
+panel moves half a panel right after its own layout; twelve vanilla screens that centre by the width
+read it wider outside their layout. 9 new GameTests in `AnywhereGameTests`, 84 green on the plain
+gametest server; four mutations, each caught. **Not yet run on a client**: the client mixins, the
+photographs (`devtools/capture_anywhere.py`, fixture ops `block`, `trader`, `horse`) and the pack's modded
+screens wait for a client; Rusty was playing on the desktop, and one client at a time. The release gate
+Also (Rusty, same day): the Ranged Weapons Mod's rocket launcher is long gear, mounted on the side as a
+firearm (`mounts/long`, `mounts/firearms`); untagged, it had counted as small. The sizing tests' real guns
+include it; on the old tags four of them failed. Release gate (`clean build -PtestCurios
+-PtestMountMods=<RWM 2.13.0, Vanilla Wheels 1.18.2, Metals and Materials 1.0.3>`) green: 97 GameTests.
+On the client (Rusty's game closed): every vanilla screen photographed at three sizes, the guard's
+too; the launcher, first photographed leaning 45° in the side wall's plane, was being taken for a flat
+sprite: `ModelBounds.squareSprite` checked only that width was not much under height, so a long thin
+3-D model without rotated faces (42 by 16 by 5.8) passed; now square both ways (JUnit), and it stands
+upright like the rifle. Hidden cells off screen (D-0038, "Found on the client"). Gate green again:
+47 JUnit, 97 GameTests, jar sha1 `0e683674`. Released on Rusty's go, 2026-10-21.
+
 ## 0.8.0 — released 2026-10-15 (UTC) in pack 1.87.0 (a bag takes what the inventory takes, bar storage; D-0037)
 
 Tag `v0.8.0` at `7cba369`, jar sha1 `b7a3effb` on GitHub and in `/data/mods` (checked from here after the

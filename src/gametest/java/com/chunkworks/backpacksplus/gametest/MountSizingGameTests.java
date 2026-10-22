@@ -25,7 +25,7 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class MountSizingGameTests {
     public MountSizingGameTests() {}
-    private static final List<String> GUNS=List.of("rifle","scoped_rifle","shotgun","machine_gun","pistol");
+    private static final List<String> GUNS=List.of("rifle","scoped_rifle","shotgun","machine_gun","rocket_launcher","pistol");
     private static ItemStack gun(String name) {
         var id=ResourceLocation.fromNamespaceAndPath("rangedweaponsmod",name);
         if (!BuiltInRegistries.ITEM.containsKey(id)) throw new IllegalStateException("Missing real test gun: "+id);
@@ -54,6 +54,7 @@ public final class MountSizingGameTests {
                 "rangedweaponsmod:scoped_rifle",
                 "rangedweaponsmod:shotgun",
                 "rangedweaponsmod:machine_gun",
+                "rangedweaponsmod:rocket_launcher",
                 "anothergunmod:rifle",
                 "anothergunmod:rifle_spyglass",
                 "anothergunmod:shotgun",

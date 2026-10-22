@@ -19,6 +19,13 @@ class PresentationTest {
             assertEquals(.92,fitted,1e-9);
         }
     }
+    @Test void onlyThinSquareModelsAreSprites() {
+        assertTrue(new ModelBounds(0,0,7.5,16,16,8.5).squareSprite(), "a vanilla item sprite: 16 by 16, a pixel deep");
+        assertTrue(new ModelBounds(0,0,7.5,16,13,8.5).squareSprite(), "a sprite a little wider than tall");
+        assertTrue(new ModelBounds(0,0,7.5,13,16,8.5).squareSprite(), "and a little taller than wide");
+        assertFalse(new ModelBounds(-12,1.5,5.2,30,17.4,11).squareSprite(), "the rocket launcher's tube, long and thin, is 3-D");
+        assertFalse(new ModelBounds(0,0,0,16,16,16).squareSprite(), "a block is not flat");
+    }
     @Test void invalidCustomModelsCannotProduceInfiniteScale() {
         assertThrows(IllegalArgumentException.class,()->new ModelBounds(0,0,0,0,0,0));
         assertThrows(IllegalArgumentException.class,()->new ModelBounds(Double.NaN,0,0,1,1,1));
