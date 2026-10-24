@@ -4,7 +4,7 @@ Requires the existing muted server, actor and observer profiles. This only seeds
 ingredients; outputs are taken through the real client menu/network path. Shutdown is
 explicit so an interrupted capture can be inspected before closing its clients.
 """
-# Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later
 from collections.abc import Callable
 from pathlib import Path
 import json

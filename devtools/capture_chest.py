@@ -7,7 +7,7 @@ Basic bag worn at 1280x720 GUI scale 2 (640x360), 1280x720 scale 3 (427x240, the
 where the panel hides), then with no bag. Screenshots land in run/network-driver/screenshots.
 
 Never sends the driver's `focus` op: it calls glfwFocusWindow, which raises an iconified
-client over the desktop and takes the mouse (2026-09-27, over Rusty's game). Nothing here
+client over the desktop and takes the mouse (2026-09-27, over a player's game). Nothing here
 needs focus: the server opens the chest and a capture reads the render target.
 """
 import sys

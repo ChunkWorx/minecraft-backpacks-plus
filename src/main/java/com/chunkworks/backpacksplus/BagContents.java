@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later */
 package com.chunkworks.backpacksplus;
 
 import com.chunkworks.backpacksplus.domain.BackpackTier;
@@ -80,7 +80,7 @@ public final class BagContents {
         if (item.isEmpty()) return true;
         if (!validCount(item) || item.getItem() instanceof BackpackItem || !item.canFitInsideContainerItems()
                 || item.is(FORBIDDEN)) return false;
-        // A bundle rides in a bag (Rusty, 2026-09-29; D-0035). It cannot hold a bag -- a bag fits in no
+        // A bundle rides in a bag (2026-09-29; D-0035). It cannot hold a bag -- a bag fits in no
         // container item -- so no bag nests through it; what it holds must be what a bag could hold.
         var bundle = item.get(DataComponents.BUNDLE_CONTENTS);
         if (bundle != null) {

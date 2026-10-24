@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later */
 package com.chunkworks.backpacksplus.gametest;
 
 import com.chunkworks.backpacksplus.client.GearClient;
@@ -131,7 +131,7 @@ public final class NetworkClient {
                         mc.options.keyShift.setDown(c.has("crouch")&&c.get("crouch").getAsBoolean());
                         mc.options.keySprint.setDown(c.has("sprint")&&c.get("sprint").getAsBoolean());
                     }
-                    // Raising and grabbing a client beside Rusty's session takes their mouse (2026-09-27), so
+                    // Raising and grabbing a client beside a player's session takes their mouse (2026-09-27), so
                     // only a run on a display of its own may: -Dbackpacksplus.fixture.focus=true.
                     case "focus" -> { if (Boolean.getBoolean("backpacksplus.fixture.focus")) { GLFW.glfwFocusWindow(mc.getWindow().getWindow()); mc.mouseHandler.grabMouse(); }
                                       else LogUtils.getLogger().info("Backpack client fixture: focus refused (set -Dbackpacksplus.fixture.focus=true on a display of its own)"); }

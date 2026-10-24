@@ -6,7 +6,7 @@ license="AGPL-3.0-or-later"
 modId="backpacksplus"
 version="${version}"
 displayName="Backpacks+"
-authors="Rusty Shackleford, nfx"
+authors="Chunkworks"
 description='''Wearable backpacks with deliberately mounted tools and carried supplies.'''
 
 [[mixins]]

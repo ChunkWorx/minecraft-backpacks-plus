@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later
 """Check the actual G/B key path, not a direct call into our key mapping."""
 from pathlib import Path
 import json

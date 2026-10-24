@@ -3,7 +3,7 @@
 Requires the muted network server (`runNetworkServer`) and the driver client
 (`runNetworkDriver`). With the Expedition bag worn and the player in creative, captures the
 inventory tab and a category tab at 1280x720 GUI scale 2 (640x360), 1280x720 scale 3
-(427x240), 1376x576 scale 2 (688x288, Rusty's width at scale 5) and 1134x720 scale 3 (378x240,
+(427x240), 1376x576 scale 2 (688x288, an ultrawide's width at scale 5) and 1134x720 scale 3 (378x240,
 one under the width panel and screen need, where the panel hides). Then, at 640x360, moves
 stacks through the screen's own mouse handling and reads the server: the furnaces from hotbar
 slot 1 into bag cell 5, the bread from bag cell 0 over the panel's title (which must not throw

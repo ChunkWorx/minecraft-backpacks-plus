@@ -3,7 +3,7 @@
 Partitions: all tiers; Curios/chest priority; visible/hidden; current/removed/replaced
 source; armor/no armor; local/remote; relog/retracking. Uses the actual API and packets.
 """
-# Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later
 from pathlib import Path
 import json
 import sys

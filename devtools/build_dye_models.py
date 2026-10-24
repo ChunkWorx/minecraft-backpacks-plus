@@ -3,7 +3,7 @@
 Natural bags retain their exact textures, UVs and geometry. Dyed canvas uses the
 neutral counterpart of its original material; leather and hardware remain unchanged.
 """
-# Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later
 from pathlib import Path
 import copy
 import json

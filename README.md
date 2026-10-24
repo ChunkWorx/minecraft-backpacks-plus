@@ -248,7 +248,7 @@ The wrapper is from the official [NeoForge MDK](https://github.com/NeoForgeMDKs/
 TEMPLATE_LICENSE.txt retains its licence. JDK rules live in `src/domain`, game adapters in
 `src/main`, and decisions in [knowledge](knowledge/PROJECT.md).
 
-Copyright (C) 2026 Rusty Shackleford and nfx. AGPL-3.0-or-later; see LICENSE.
+Copyright (C) 2026 Chunkworks. AGPL-3.0-or-later; see LICENSE.
 
 Backpacks+ 0.2.0 adds explicit storage requests and requires protocol 4 on both client
 and server. It preserves existing backpack contents and item IDs.

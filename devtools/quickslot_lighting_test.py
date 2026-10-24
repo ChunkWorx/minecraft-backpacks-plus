@@ -4,7 +4,7 @@ Partitions: held/quick/mount combinations, hidden block items, dry/wet, H exchan
 local/remote, definitions/reload, each enable switch, removal, relog and tracking reentry.
 The existing Backpacks+ fixture supplies observations; no lighting implementation is mocked.
 """
-# Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later
 from pathlib import Path
 import json
 import sys

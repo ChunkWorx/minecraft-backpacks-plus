@@ -1,4 +1,4 @@
-/* Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later */
+/* Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later */
 package com.chunkworks.backpacksplus.domain;
 
 import org.junit.jupiter.api.Test;
@@ -9,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
  * exactly the panel's (360); vanilla's own narrow band with the panel (370); a friend's 1280
  * wide at GUI scale 3 (427), where vanilla alone stands the book beside the screen; just under
  * the width panel, tabs, book and screen need (588); exactly it (589); 720p at scale 2 (640);
- * Rusty's ultrawide at scale 5 (688). Book: closed; open. Invariants: the widened layout
+ * an ultrawide at scale 5 (688). Book: closed; open. Invariants: the widened layout
  * centers panel and screen together; the open book keeps vanilla's distance from the screen and
  * its tabs clear the panel; a bad width is refused; the record refuses an inconsistent placement.
  */
@@ -99,7 +99,7 @@ class InventoryPanelTest {
 
     /* The creative screen (D-0031). Partitions. Bag: none; worn. Tab: the inventory tab; any other.
      * Width: the minimum (320); just under panel and screen side by side (378); exactly it (379);
-     * a friend's 427; 640; Rusty's 688. Invariant: the widened layout centres panel and screen. */
+     * a friend's 427; 640; an ultrawide's 688. Invariant: the widened layout centres panel and screen. */
 
     @Test void creativeShowsThePanelOnlyOnTheInventoryTabWithABagWorn() {
         for (int width : new int[] { 320, 379, 427, 688 }) {

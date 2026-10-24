@@ -5,7 +5,7 @@ dry/wet; vanilla/data-defined mod item; enabled/disabled/reloaded; local/remote/
 Requires the muted existing server and two clients. This uses actual backend sources,
 published terrain light fields, menu-click packets and G input; it never fakes lighting.
 """
-# Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later
 from pathlib import Path
 import json
 import sys

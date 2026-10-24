@@ -1,5 +1,5 @@
 """Emit the nine approved crafting recipes and their vanilla recipe-book unlocks."""
-# Copyright (C) 2026 Rusty Shackleford and nfx. SPDX-License-Identifier: AGPL-3.0-or-later
+# Copyright (C) 2026 Chunkworks. SPDX-License-Identifier: AGPL-3.0-or-later
 from pathlib import Path
 import json
 
